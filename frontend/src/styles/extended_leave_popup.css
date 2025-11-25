@@ -1,0 +1,187 @@
+/* OVERLAY */
+.el-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 19, 35, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+}
+
+/* POPUP BOX */
+.el-popup-box {
+  width: 410px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 24px 26px;
+  position: relative;
+  text-align: center;
+}
+
+/* Close */
+.el-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.el-close-btn img {
+  width: 22px;
+}
+
+/* Profile */
+.el-profile-img {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 8px;
+}
+
+/* User */
+.el-username {
+  font-size: 21px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+.el-role {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 16px;
+}
+
+/* MAIN CONTENT BOX */
+.el-content-box {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 18px 20px;
+  text-align: left;
+}
+
+/* ROW */
+.el-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+/* Labels */
+.el-row label {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.el-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* Proof Button */
+.el-proof-section {
+  margin-left: auto;
+}
+.el-proof-btn {
+  background: #03962b;
+  color: #fff;
+  border: none;
+  padding: 7px 13px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.el-proof-btn img {
+  width: 15px;
+}
+
+/* Description */
+.el-description-block {
+  margin-top: 6px;
+  margin-bottom: 14px;
+}
+.el-description-block label {
+  font-size: 13px;
+  color: #6b7280;
+}
+.el-description-block p {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* STATUS TITLE */
+.el-status-title {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* STATUS BOX */
+.el-status-box {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* OPTION */
+.el-status-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #374151;
+}
+
+.el-status-divider {
+  width: 1px;
+  height: 18px;
+  background: #e5e7eb;
+}
+
+/* RADIO COLORS */
+.el-radio {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #d1d5db;
+}
+
+.el-radio.active.pending {
+  background: #fca5a5;
+}
+.el-radio.active.rejected {
+  background: #d1d5db;
+}
+.el-radio.active.approved {
+  background: #d1d5db;
+}
+
+/* UPDATE BUTTON */
+.el-update-btn {
+  margin-top: 16px;
+  width: 100%;
+  background: #03962b;
+  padding: 13px 0;
+  border-radius: 8px;
+  color: white;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.el-update-btn:hover {
+  background: #047a25;
+}

@@ -1,0 +1,185 @@
+/* -------------------------------------- */
+/* OVERLAY */
+/* -------------------------------------- */
+.fd-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(12, 19, 35, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+/* -------------------------------------- */
+/* MAIN POPUP BOX */
+/* -------------------------------------- */
+.fd-popup-box {
+  background: #ffffff;
+  width: 420px;
+  border-radius: 20px;
+  padding: 32px 30px;
+  position: relative;
+  text-align: center;
+}
+
+/* Close button */
+.fd-close-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.fd-close-btn img {
+  width: 22px;
+}
+
+/* Profile image */
+.fd-profile-img {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+/* User name */
+.fd-username {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  color: #1e293b;
+}
+
+.fd-role {
+  color: #6b7280;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+/* -------------------------------------- */
+/* CONTENT BOX */
+/* -------------------------------------- */
+.fd-content-box {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px 22px;
+  text-align: left;
+}
+
+.fd-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.fd-row label {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.fd-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* Proof button */
+.fd-proof-section {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.fd-proof-btn {
+  background: #03962b;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.fd-proof-btn img {
+  width: 15px;
+}
+
+/* -------------------------------------- */
+/* STATUS SECTION */
+/* -------------------------------------- */
+.fd-status-box {
+  margin-top: 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fd-status-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #374151;
+}
+
+.fd-status-divider {
+  width: 1px;
+  height: 18px;
+  background: #e5e7eb;
+}
+
+/* radio dot */
+.fd-radio {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #d1d5db;
+  transition: 0.3s ease;
+}
+
+/* ACTIVE COLORS LIKE FIGMA */
+.fd-radio.active.pending {
+  background: #fca5a5;   /* soft red */
+}
+
+.fd-radio.active.rejected {
+  background: #ef4444;   /* red */
+}
+
+.fd-radio.active.approved {
+  background: #22c55e;   /* green */
+}
+
+/* -------------------------------------- */
+/* UPDATE BUTTON */
+/* -------------------------------------- */
+.fd-update-btn {
+  margin-top: 20px;
+  width: 100%;
+  background: #03962b;
+  border: none;
+  padding: 14px 0;
+  border-radius: 8px;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fd-update-btn:hover {
+  background: #047a25;
+}

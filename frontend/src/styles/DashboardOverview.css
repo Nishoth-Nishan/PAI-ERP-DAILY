@@ -1,0 +1,230 @@
+/* DashboardOverview.css
+   Updated: reset external spacing, responsive width, prevent extra bottom gap
+*/
+
+:root {
+  --attendance-height: 522px;
+  --attendance-padding: 20px;
+  --attendance-radius: 16px;
+  --attendance-border: 1px solid #DADADA;
+}
+
+/* Global reset for this component's subtree */
+.DashboardOverview,
+.attendance-section,
+.attendance-section * {
+  box-sizing: border-box;
+}
+
+/* Attendance container */
+.attendance-section {
+  /* Use full available width but keep a sensible maximum so it aligns with dashboard container */
+  width: 1164px;      /* matches dashboard max width */
+  height: var(--attendance-height);
+  padding: var(--attendance-padding);
+  background: #ffffff;
+  border: var(--attendance-border);
+  border-radius: var(--attendance-radius);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transform: rotate(0deg);
+  opacity: 1;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  color: #222831;
+
+  /* prevent any external spacing from pushing layout */
+  margin: 0;
+  margin-bottom: 0;
+  align-self: flex-start;
+
+  /* keep the section visually aligned with other dashboard content */
+  align-items: stretch;
+}
+
+/* Reset heading/p text margins inside the box to avoid external spacing issues */
+.attendance-section h1,
+.attendance-section h2,
+.attendance-section h3,
+.attendance-section p {
+  margin: 0;
+  padding: 0;
+}
+
+/* Header row: title + view all */
+.attendance-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-right: 0;
+  min-height: 40px;
+}
+
+/* Title */
+.attendance-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #23303f;
+  line-height: 1;
+}
+
+/* View All button */
+.view-all-button {
+  width: 84px;
+  height: 36px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid #DADADA;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 300;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+  color: #1E293B;
+}
+
+/* Table wrapper: allow internal scrolling when content overflows fixed height */
+.attendance-table-wrapper {
+  flex: 1;                /* fills remaining vertical space inside the fixed container */
+  overflow: auto;
+  margin-top: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Table core */
+.attendance-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;    /* fixed layout keeps columns predictable */
+  min-width: 100%;
+}
+
+/* Header cells */
+.attendance-table thead th {
+  text-align: left;
+  padding: 12px 10px;
+  font-size: 13px;
+  color: #9aa4ad;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  background: transparent;
+  vertical-align: bottom;
+}
+
+/* Column width hints (flexible because of table-layout: fixed) */
+.col-employee { width: 32%; }
+.col-designation { width: 30%; }
+.col-checkin { width: 12%; }
+.col-checkout { width: 12%; }
+.col-status { width: 14%; }
+
+/* Body rows */
+.attendance-table tbody tr.attendance-row {
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  height: 74px;  /* consistent row height */
+}
+
+/* Body cells */
+.attendance-table tbody td {
+  padding: 12px 10px;
+  vertical-align: middle;
+  font-size: 14px;
+  color: #2b3942;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* allow wrapping for long text to avoid layout overflow & accidental spacing */
+  white-space: nowrap; /* keep single-line appearance; change to normal if you want wrapping */
+}
+
+/* If you want long names to wrap instead of ellipsizing, switch these to:
+   white-space: normal;
+   word-break: break-word;
+*/
+
+/* Employee cell: avatar + name */
+.employee-cell .employee-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0; /* allows ellipsis to work on child text */
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f3f4f6, #e6eef6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #2b3942;
+  font-size: 14px;
+  flex-shrink: 0;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03) inset;
+}
+
+/* Name text */
+.employee-name {
+  font-weight: 500;
+  font-size: 15px;
+  color: #23303f;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0; /* required so ellipsis works in flex children */
+}
+
+/* Designation */
+.designation-cell {
+  color: #4b5963;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Checkin/checkout small text style */
+.checkin-cell, .checkout-cell {
+  color: #4b5963;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Status badge */
+.status-badge {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* On time / Late colors */
+.status-badge.on-time {
+  background: rgba(34,171,126,0.12);
+  color: #1b9b6a;
+}
+
+.status-badge.late {
+  background: rgba(255, 82, 82, 0.08);
+  color: #e45151;
+}
+
+/* Small responsive helper */
+@media (max-width: 1400px) {
+  .attendance-section {
+    max-width: 100%;
+  }
+
+  /* let table be scrollable horizontally on small screens */
+  .attendance-table {
+    min-width: 900px;
+  }
+}

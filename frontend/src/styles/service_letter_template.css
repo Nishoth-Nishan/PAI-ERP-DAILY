@@ -1,0 +1,232 @@
+/* ========================================================= */
+/* SERVICE LETTER TEMPLATE (ERP Accurate Responsive Version) */
+/* ========================================================= */
+
+.service-template-wrapper {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 24px 28px;
+  width: 100%;
+  max-width: 1100px;
+  box-sizing: border-box;
+}
+
+/* ---------- Header ---------- */
+.service-template-header {
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 24px;
+  padding-bottom: 10px;
+}
+
+.service-template-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* ---------- Grid Layout ---------- */
+.service-template-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px 24px;
+}
+
+.service-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.service-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.service-group input,
+.service-group select {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: #1e293b;
+  outline: none;
+  transition: border 0.25s ease;
+}
+
+.service-group input:focus,
+.service-group select:focus {
+  border-color: #03962b;
+}
+
+/* ========================================================= */
+/* CUSTOM DATE PICKER (MATCHES OFFER LETTER) */
+/* ========================================================= */
+
+.date-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.date-input-wrapper input {
+  width: 100%;
+  padding-right: 40px !important;
+  cursor: pointer;
+}
+
+/* Hide default date picker icon */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  display: none;
+}
+
+.date-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: 0.2s;
+}
+
+.date-icon:hover {
+  opacity: 1;
+}
+
+/* ========================================================= */
+/* RESPONSIBILITIES SECTION */
+/* ========================================================= */
+
+.service-responsibilities {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.resp-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checkbox-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+/* ========================================================= */
+/* BUTTONS */
+/* ========================================================= */
+
+.service-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.cancel-btn,
+.preview-btn,
+.save-btn {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+}
+
+/* Cancel */
+.cancel-btn {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+}
+
+/* Preview */
+.preview-btn {
+  background: #03962b;
+  color: #ffffff;
+}
+
+/* Save */
+.service-save {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.save-btn {
+  background: #03962b;
+  color: #ffffff;
+  padding: 10px 32px;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+/* ========================================================= */
+/* RESPONSIVE */
+/* ========================================================= */
+
+@media (max-width: 992px) {
+  .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .service-template-wrapper {
+    padding: 18px;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-buttons {
+    justify-content: center;
+  }
+
+  .service-save {
+    justify-content: center;
+  }
+
+  .save-btn {
+    width: 100%;
+  }
+}
+/* ---------- Responsibilities Checkbox Alignment Fix ---------- */
+
+.checkbox-item {
+  display: flex;
+  align-items: flex-start;     /* Align checkbox to top */
+  gap: 10px;
+  line-height: 20px;           /* Better readability */
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.checkbox-item input {
+  margin-top: 3px;             /* Align with first text line */
+  flex-shrink: 0;              /* Prevent checkbox from shrinking */
+}
+
+.checkbox-item span {
+  display: block;
+  margin-top: -2px;            /* Align first line with checkbox */
+}

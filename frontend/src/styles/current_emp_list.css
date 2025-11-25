@@ -1,0 +1,599 @@
+/* current_emp_list.css (updated: unique class names prefixed with cemp-) */
+
+.cemp-section {
+  background-color: #ffffff;
+  padding: 20px;
+  /* box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); */
+}
+
+.cemp-header-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.cemp-title-section {
+  flex: 1;
+}
+
+.cemp-title-section h2 {
+  font-size: 24px;
+  margin: 0;
+  color: #333;
+}
+
+.cemp-title-section p {
+  font-size: 14px;
+  color: #666;
+  margin: 5px 0 0;
+}
+
+.cemp-controls {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+/* icons and search */
+.cemp-filter-icon {
+  width: 48px;
+  height: 48px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.cemp-search-bar {
+  position: relative;
+  height: 50px;
+  min-width: 200px; /* Adjust width as needed */
+  box-sizing: border-box;
+}
+
+.cemp-search-bar input {
+  height: 100%;
+  width: 100%;
+  padding: 0 15px 0 40px;
+  font-size: 16px;
+  border: 1px solid #979494;
+  border-radius: 14px;
+  box-sizing: border-box;
+}
+
+.cemp-search-bar .cemp-search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+}
+
+/* Table */
+.cemp-form-table {
+  width: 1100px;
+  height: 459px; /* consider changing to max-height if needed */
+  background-color: #ffffff;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+/* header */
+.cemp-form-table thead {
+  background-color: #1e293b;
+  color: #ffffff;
+}
+
+.cemp-form-table th,
+.cemp-form-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.cemp-form-table th {
+  font-weight: bold;
+}
+
+/* avatar + name layout */
+.cemp-name-cell,
+.cemp-manager-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cemp-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  vertical-align: middle;
+  flex-shrink: 0;
+  object-fit: cover;
+  display: inline-block;
+}
+
+
+
+/* action buttons */
+.cemp-action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-right: 5px;
+  padding: 4px;
+}
+
+.cemp-action-btn img {
+  width: 36px;
+  height: 36px;
+}
+
+/* small text spans for better control */
+.cemp-name-text,
+.cemp-manager-text {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 14px;
+  color: #222;
+}
+
+/* ----------------------------
+   Responsive: max-width 1440px
+   ---------------------------- */
+
+/* ----------------------------
+   Responsive: max-width 1440px
+   (CARD layout for tablet / narrow-desktop)
+   ---------------------------- */
+@media (max-width: 1440px) {
+  .cemp-section {
+    padding: 18px;
+    width: 100%;
+    max-width: 1100px;
+    box-sizing: border-box;
+  }
+
+  .cemp-filter-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cemp-search-bar {
+    width: 280px;
+    height: 46px;
+  }
+
+  .cemp-search-bar input {
+    padding: 0 12px 0 38px;
+    font-size: 15px;
+    border-radius: 8px;
+  }
+
+  /* Make the table area act as a responsive card grid */
+  .cemp-form-table {
+    width: 100%;
+    height: auto;
+    border: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: transparent;
+    box-sizing: border-box;
+    overflow: visible;
+  }
+
+  /* hide the original table header (we will show labels per cell/card) */
+  .cemp-form-table thead {
+    display: none;
+  }
+
+  /* Use a responsive grid to layout cards (1 or 2 columns depending on space) */
+  .cemp-form-table tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+    gap: 16px;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  /* each row becomes a card */
+  .cemp-form-table tbody tr {
+    display: block;
+    background: #ffffff;
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    padding: 14px;
+    margin: 0;
+    box-sizing: border-box;
+    transition: box-shadow 180ms ease, transform 180ms ease;
+  }
+
+  /* cells inside the card: label (left) | value (right) */
+  .cemp-form-table td {
+    display: flex;
+    /*justify-content: space-between;*/
+    align-items: center;
+    padding: 8px 6px;
+    border: none;
+    white-space: normal;
+    gap: 8px;
+    box-sizing: border-box;
+    font-size: 15px;
+  }
+
+  /* small label on the left (acts like the table head) */
+  .cemp-form-table td::before {
+    content: "";
+    display: inline-block;
+    font-weight: 600;
+    margin-right: 8px;
+    color: #374151;
+    min-width: 140px; /* reserve space for the label column */
+    flex-shrink: 0;
+    font-size: 14px;
+  }
+
+  /* Map each column to a label using nth-child (matches table column order) */
+  .cemp-form-table tbody tr td:nth-child(1)::before { content: "Emp ID:"; }
+  .cemp-form-table tbody tr td:nth-child(2)::before { content: "Employee Name:"; }
+  .cemp-form-table tbody tr td:nth-child(3)::before { content: "Designation:"; }
+  .cemp-form-table tbody tr td:nth-child(4)::before { content: "Role:"; }
+  .cemp-form-table tbody tr td:nth-child(5)::before { content: "Management Role:"; }
+  .cemp-form-table tbody tr td:nth-child(6)::before { content: "Reporting Manager:"; }
+  .cemp-form-table tbody tr td:nth-child(7)::before { content: "Action:"; }
+
+  /* value area (right side) should wrap when needed */
+  .cemp-form-table tbody tr td > * {
+    margin-left: 6px;
+    text-align: left;
+    max-width: calc(100% - 160px);
+    overflow-wrap: anywhere;
+  }
+
+  /* keep name/manager cells nicely aligned with avatar */
+  .cemp-form-table tbody tr td .cemp-name-cell,
+  .cemp-form-table tbody tr td .cemp-manager-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: flex-start;
+  }
+
+  .cemp-avatar {
+    width: 34px;
+    height: 34px;
+  }
+
+  /* action buttons placed horizontally and compact */
+  .cemp-form-table tbody tr td .action-group,
+  .cemp-form-table tbody tr td .cemp-action-btn + .cemp-action-btn {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .cemp-action-btn {
+    margin: 0;
+    padding: 6px;
+    background: transparent;
+  }
+
+  .cemp-action-btn img {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* hover / focus state for each card */
+  .cemp-form-table tbody tr:focus-within,
+  .cemp-form-table tbody tr:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    transform: translateY(-2px);
+  }
+
+  /* text sizing and spacing adjustments for this breakpoint */
+  .cemp-name-text,
+  .cemp-manager-text {
+    font-size: 14px;
+  }
+
+  .cemp-form-table td {
+    font-size: 14px;
+    padding: 6px 8px;
+  }
+}
+
+/*@media (max-width: 1440px) {
+  .cemp-section {
+    padding: 18px;
+    width: 100%;
+    max-width: 550px;
+  }
+
+  .cemp-filter-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cemp-search-bar {
+    width: 240px;
+    height: 46px;
+  }
+
+  .cemp-search-bar input {
+    padding: 0 12px 0 38px;
+    font-size: 15px;
+    border-radius: 6px;
+  }
+  
+
+  .cemp-form-table {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    max-height: 520px;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cemp-form-table th,
+  .cemp-form-table td {
+    padding: 10px;
+  }
+
+  .cemp-action-btn img {
+    width: 100%;
+    height: 100%;
+    max-width: 19px;
+    max-height: 19px;
+  }
+
+  .cemp-avatar {
+    width: 28px;
+    height: 28px;
+  }
+
+  .cemp-controls {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+}*/
+
+/* ----------------------------
+   Responsive: max-width 480px
+   (mobile optimizations: TABLE -> CARDS)
+   ---------------------------- */
+@media (max-width: 480px) {
+  .cemp-section {
+    padding: 12px;
+  }
+
+  .cemp-header-box {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .cemp-title-section h2 {
+    font-size: 18px;
+  }
+
+  .cemp-title-section p {
+    font-size: 13px;
+  }
+  
+
+  .cemp-controls {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cemp-filter-icon {
+    width: 34px;
+    height: 34px;
+    margin-right: 6px;
+  }
+
+  .cemp-search-bar {
+    width: 200px;
+    height: 44px;
+    order: 2;
+  }
+
+  .cemp-search-bar input {
+    padding: 0 12px 0 36px;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+
+  .cemp-search-bar .cemp-search-icon {
+    left: 8px;
+    width: 18px;
+    height: 18px;
+  }
+
+  /* ---------------------------
+     Convert table rows into cards
+     left: small label (table head)
+     right: corresponding value
+     --------------------------- */
+
+  /* make the table scrollable but visually card-like */
+  .cemp-form-table {
+    width: 100%;
+    min-width: 330px;
+    height: auto;
+    border: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* hide the original table header (we will show labels per cell) */
+  .cemp-form-table thead {
+    display: none;
+  }
+
+  /* ensure tbody and trs behave as blocks (cards) */
+  .cemp-form-table tbody {
+    display: block;
+  }
+
+  .cemp-form-table tbody tr {
+    display: block;
+    background: #ffffff;
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+  }
+
+  /* each cell becomes a single row inside card: label (left) | value (right) */
+  .cemp-form-table td {
+    display: flex;
+    /*justify-content: space-between;*/
+    align-items: center;
+    padding: 6px 8px;
+    border: none;
+    white-space: normal; /* allow wrapping of long values */
+    gap: 6px; /* very small gap between label and value */
+    box-sizing: border-box;
+    font-size: 14px;
+  }
+
+  /* small label on the left (acts like the table head) */
+  .cemp-form-table td::before {
+    /* default fallback label if not matched below */
+    content: "";
+    display: inline-block;
+    min-width: 1px;
+  }
+
+  /* Map each column to a label using nth-child (matches table column order) */
+  /* 1 -> Emp ID */
+  .cemp-form-table tbody tr td:nth-child(1)::before {
+    content: "Emp ID:";
+    font-weight: 600;
+    margin-right: 6px;
+  }
+
+  /* 2 -> Employee Name */
+  .cemp-form-table tbody tr td:nth-child(2)::before {
+    content: "Employee Name:";
+    font-weight: 600;
+    margin-right: 6px;
+  }
+
+  /* 3 -> Designation */
+  .cemp-form-table tbody tr td:nth-child(3)::before {
+    content: "Designation:";
+    font-weight: 600;
+    margin-right: 6px;
+  }
+
+  /* 4 -> Role */
+  .cemp-form-table tbody tr td:nth-child(4)::before {
+    content: "Role:";
+    font-weight: 600;
+    margin-right: 6px;
+  }
+
+  /* 5 -> Management Role */
+  .cemp-form-table tbody tr td:nth-child(5)::before {
+    content: "Management Role:";
+    font-weight: 600;
+    margin-right: 6px;
+  }
+
+  /* 6 -> Reporting Manager */
+  .cemp-form-table tbody tr td:nth-child(6)::before {
+    content: "Reporting Manager:";
+    font-weight: 600;
+    margin-right: 6px;
+  }
+
+  /* 7 -> Action */
+  .cemp-form-table tbody tr td:nth-child(7)::before {
+    content: "Action:";
+    font-weight: 600;
+    margin-right: 6px;
+  }
+
+  /* reduce space between label and value — label stays compact */
+  .cemp-form-table tbody tr td::before {
+    font-size: 13px;
+    color: #374151;
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  /* value area (right side) should be allowed to wrap and align right */
+  .cemp-form-table tbody tr td > * {
+    margin-left: 6px;
+    text-align: left;
+    max-width: 72%;
+    overflow-wrap: anywhere;
+  }
+
+  /* style for name cell where avatar may exist: keep avatar left of name */
+  .cemp-form-table tbody tr td .cemp-name-cell,
+  .cemp-form-table tbody tr td .cemp-manager-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: flex-start; /* avatar left, text right */
+  }
+
+  .cemp-avatar {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* action buttons placed horizontally, tightly spaced */
+  .cemp-form-table tbody tr td .action-group {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .cemp-action-btn {
+    margin: 0;
+    padding: 6px;
+    background: transparent;
+  }
+
+  .cemp-action-btn img {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* ensure last card row has no extra bottom border or spacing issues */
+  .cemp-form-table tbody tr:last-child {
+    margin-bottom: 6px;
+  }
+
+  /* accessibility / focus states */
+  .cemp-form-table tbody tr:focus-within,
+  .cemp-form-table tbody tr:hover {
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    transform: translateY(-1px);
+  }
+
+  /* keep fonts compact on mobile */
+  .cemp-name-text,
+  .cemp-manager-text {
+    font-size: 13px;
+  }
+
+  /* keep consistent small paddings */
+  .cemp-form-table td img {
+    vertical-align: middle;
+  }
+}
+

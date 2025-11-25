@@ -1,0 +1,335 @@
+/* ExtendedLeave.css
+   All original E- classes preserved; new lp- classes added for the improved date UI.
+*/
+
+/* Overlay and popup container */
+.Epopup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 22, 34, 0.06);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 36px;
+  z-index: 9999;
+  font-family: Inter, "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+}
+
+.Epopup {
+  width: 800px;
+  height: 680px;
+  max-width: calc(100% - 48px);
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 36px 56px;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(8, 30, 40, 0.08);
+  color: #12202b;
+}
+
+/* Close button - uses provided styles */
+.Eclose-btn {
+  position: absolute;
+  right: 20px;
+  top: 36px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.Eclose-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f0f0f0; /* grey circle */
+  box-shadow: none;
+}
+
+.Eclose-circle img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Title */
+.Etitle {
+  margin: 0 0 24px 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #12202b;
+}
+
+/* Form layout */
+.Eform {
+  padding-top: 33px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Labels + inputs */
+.Elabel {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 16px;
+  color: #20323a;
+  font-weight: 600;
+}
+
+/* General input look */
+.Eselect, .Eupload {
+  position: relative;
+  width: 700px;
+  background: #fff;
+  border: 1px solid #e6e8ea;
+  border-radius: 12px;
+  padding: 12px 16px;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+/* Category fake input */
+.Eselect-input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+  color: #7d8a95;
+  background: transparent;
+  cursor: default;
+}
+
+/* select icon on right */
+.Eselect-icon-wrapper {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.Eselect-icon {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Grid for start/end dates */
+.Egrid-two {
+  min-width: 400px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: start;
+}
+
+/* Reason textarea */
+.Etextarea {
+  width: 700px;
+  max-height: 150px;
+  border-radius: 12px;
+  border: 1px solid #e6e8ea;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #334955;
+  resize: vertical;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+/* Upload row label + pill */
+.Eupload-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  margin-bottom: 6px;
+}
+
+.Einfo-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  opacity: 0.9;
+}
+
+.Epill {
+  margin-left: 0%;
+  background: #f2f2f3;
+  color: #7a7a7a;
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+/* Upload field (fake input) */
+.Eupload {
+  padding-right: 48px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.Eupload-fake {
+  width: 100%;
+  display: inline-block;
+  font-size: 14px;
+  color: #7d8a95;
+  line-height: 20px;
+}
+
+/* upload icon on the right */
+.Eupload-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+/* Submit button wrapper */
+.Esubmit-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+/* small responsive adjustments */
+@media (max-width: 720px) {
+  .Epopup {
+    padding: 24px;
+    width: calc(100% - 32px);
+  }
+  .Egrid-two {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ----------------------------------------------------------
+   NEW: lp- classes for improved date input (visible text + native hidden date)
+   ---------------------------------------------------------- */
+
+/* Label (used for Date label) */
+.lp-label {
+  display: block;
+  font-size: 16px;
+  color: #1E293B;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+/* shared input wrapper styles */
+.lp-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  padding: 12px 16px;
+  background: #fff;
+  box-sizing: border-box;
+  min-height: 44px;
+}
+
+/* visible text / file / date style normalization */
+.lp-input input[type="date"],
+.lp-input input[type="text"],
+.lp-input input[type="file"],
+.lp-input input[readonly],
+.lp-input textarea {
+  border: 0;
+  outline: none;
+  font-size: 14px;
+  width: 100%;
+  background: transparent;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* Date input wrapper specifics */
+.lp-date {
+  padding-right: 56px;
+  max-width: 300px;
+  position: relative;
+}
+
+/* Visually hide native date input but keep it in DOM & usable programmatically */
+.lp-hidden-date {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  background: transparent !important;
+}
+
+/* Calendar icon wrapper and icon */
+.lp-date-icon-wrapper {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8fbef;
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.lp-date-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  display: block;
+}
+
+/* make invalid visible with red border (no inset shadow) */
+.lp-input[aria-invalid="true"] {
+ /* border-color: #d32f2f;*/
+  outline: none;
+}
+
+/* ensure visible input uses monospace-ish spacing for digits */
+.lp-input.lp-date input[type="text"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* small visual cue for readonly */
+.lp-input input[readonly] {
+  cursor: pointer;
+}
+
+/* error helper text */
+.lp-error {
+  color: #d32f2f;
+  font-size: 12px;
+  margin-top: 0px;
+}
+
+/* Reason textarea invalid style */
+.Etextarea[aria-invalid="true"] {
+ /* border-color: #d32f2f;*/
+  max-height: 50px;
+}

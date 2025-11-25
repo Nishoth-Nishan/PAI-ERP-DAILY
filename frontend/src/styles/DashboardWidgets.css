@@ -1,0 +1,133 @@
+/* DashboardWidgets.css - place next to the component */
+
+:root{
+  --outer-bg: #DADADA;
+  --card-bg: #ffffff;
+  --muted: #9aa0a6;
+  --title-color: #1f2b3a;
+  --value-color: #0f1724;
+  --green-pill: #e8ffea; /* light green behind icon */
+  --border-light: /*rgba(10, 100, 244, 0.911)*/ #DADADA;
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Page container provides the reference point for absolute placement */
+.page-container {
+  position: relative;
+  min-height: 100vh;
+  padding-bottom: 40px;
+  box-sizing: border-box;
+  max-width: 1100px;
+}
+
+/* Outer widget section (the large box that contains the 4 widgets) */
+.widget-section {
+  position: absolute;
+  /*left: 310px;    /* requested */
+  /*top: 132px;     /* requested */
+  width: 1100px;  /* requested */
+  height: 450px;  /* requested */
+  /*background: var(--outer-bg);*/
+  background: transparent;
+  border: 1px solid /*rgba(0,0,0,0.06)*/ transparent;
+  border-radius: 12px;
+  box-sizing: border-box;
+  padding: 20px;
+  display: flex;
+  align-items: left;
+  justify-content: left;
+  padding-left: 0px;
+  margin-left: 0%;
+  margin-right: 0%;
+}
+
+/* Grid that holds four widgets in two columns x two rows */
+.widget-grid {
+  width: 100%;
+  max-width: 1000px; /* leave room for padding inside the outer box */
+  display: grid;
+  grid-template-columns: 570.5048828125px 570.5048828125px; /* exact requested widths */
+  grid-template-rows: 187.3353729248047px 187.3353729248047px; /* exact requested heights */
+  gap: 20px;
+  justify-content: space-between;
+  align-content: start;
+}
+
+/* Individual widget box */
+.widget-box {
+  width: 570.5048828125px; /* requested */
+  height: 187.3353729248047px; /* requested */
+  background: var(--card-bg); /* white card like screenshot */
+  border-radius: 10px; /* requested */
+  border: 1px solid var(--border-light);
+  box-sizing: border-box;
+  padding: 18px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* top row of a widget: icon and title */
+.widget-top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* icon image */
+.icon-wrap img {
+  width: 82px;
+  height: 49px;
+  object-fit: contain;
+}
+
+/* widget title text */
+.widget-title {
+  font-size: 16px;
+  color: var(--title-color);
+  font-weight: 500;
+}
+
+/* big numeric value in widget */
+.widget-value {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--value-color);
+  line-height: 1;
+  margin-top: 8px;
+}
+
+/* thin divider line */
+.divider {
+  height: 1px;
+  background: #DADADA;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+/* update text at the bottom left */
+.widget-update {
+  font-size: 13px;
+  color: var(--muted);
+  padding-bottom: 2px;
+}
+
+/* small responsive helpers */
+@media (max-width: 1400px) {
+  .widget-section {
+    left: 20px;
+    top: 80px;
+    width: calc(100% - 40px);
+  }
+
+  .widget-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .widget-box {
+    width: 100%;
+    height: auto;
+    min-height: 160px;
+  }
+}

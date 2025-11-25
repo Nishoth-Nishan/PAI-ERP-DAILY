@@ -1,0 +1,46 @@
+/* =========================================================
+   LEAVE FILTER DROPDOWN (under main filter icon)
+========================================================= */
+
+.flt-dropdown {
+  position: absolute;
+  top: 44px;            /* just under the filter button */
+  right: 0;             /* align right edge with button */
+  width: 320px;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  padding: 18px 18px 16px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+  z-index: 3000;
+}
+
+/* Boxed groups */
+.flt-section {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 14px 14px;
+  margin-bottom: 12px;
+}
+
+.flt-label {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* Checkbox rows */
+.flt-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+  font-size: 14px;
+  color: #111827;
+}
+
+.flt-check input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #03962b; /* green outline like Figma */
+}

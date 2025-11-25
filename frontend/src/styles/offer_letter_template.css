@@ -1,0 +1,207 @@
+/* =========================================================
+   OFFER LETTER TEMPLATE (ERP Accurate – Responsive Version)
+========================================================= */
+
+.offer-template-wrapper {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 24px 28px;
+  width: 100%;
+  max-width: 1100px;
+  box-sizing: border-box;
+}
+
+/* ---------- Header ---------- */
+.offer-template-header {
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 24px;
+  padding-bottom: 10px;
+}
+
+.offer-template-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* ---------- Form Layout ---------- */
+.offer-template-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 3-column grid */
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px 28px;
+}
+
+.offer-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.offer-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* Text + Select Inputs */
+.offer-group input,
+.offer-group select {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: #1e293b;
+  outline: none;
+  transition: border 0.25s ease;
+}
+
+.offer-group input:focus,
+.offer-group select:focus {
+  border-color: #03962b;
+}
+
+/* =========================================================
+   CUSTOM DATE PICKER UI
+========================================================= */
+
+.date-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.date-input-wrapper input {
+  width: 100%;
+  padding-right: 40px !important; /* space for icon */
+  cursor: pointer;
+}
+
+/* Hide browser default date icon */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  display: none;
+}
+
+/* Custom icon */
+.date-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: 0.2s ease;
+}
+
+.date-icon:hover {
+  opacity: 1;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.offer-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.cancel-btn,
+.preview-btn,
+.save-btn {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  transition: 0.3s ease;
+}
+
+/* Cancel Button */
+.cancel-btn {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  color: #1e293b;
+}
+
+.cancel-btn:hover {
+  background: #f9fafb;
+}
+
+/* Preview Button */
+.preview-btn {
+  background: #03962b;
+  color: #ffffff;
+}
+
+.preview-btn:hover {
+  background: #027a23;
+}
+
+/* Save Button */
+.offer-save {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.save-btn {
+  background: #03962b;
+  color: #ffffff;
+  padding: 10px 32px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.save-btn:hover {
+  background: #027a23;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+/* Medium Screens (Tablets) */
+@media (max-width: 992px) {
+  .offer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .offer-template-wrapper {
+    padding: 18px;
+  }
+
+  .offer-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .offer-buttons {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .offer-save {
+    justify-content: center;
+  }
+
+  .save-btn {
+    width: 100%;
+  }
+}

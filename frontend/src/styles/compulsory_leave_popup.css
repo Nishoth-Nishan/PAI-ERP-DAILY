@@ -1,0 +1,177 @@
+/* Overlay */
+.cl-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 19, 35, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+}
+
+/* Popup Box */
+.cl-popup-box {
+  width: 450px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 30px 30px 26px;
+  text-align: center;
+  position: relative;
+}
+
+/* Close Button */
+.cl-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.cl-close-btn img {
+  width: 22px;
+}
+
+/* Profile */
+.cl-profile-img {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 8px;
+}
+
+/* Username + Role */
+.cl-username {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  color: #1e293b;
+}
+.cl-role {
+  color: #6b7280;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* Content Block */
+.cl-content-box {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px 22px;
+  text-align: left;
+}
+
+/* Rows */
+.cl-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.cl-row label {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.cl-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* Description */
+.cl-description {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  color: #1e293b;
+}
+
+/* Proof Button */
+.cl-proof-section {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -6px;
+}
+
+.cl-proof-btn {
+  background: #03962b;
+  color: #fff;
+  font-size: 13px;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.cl-proof-btn img {
+  width: 15px;
+}
+
+/* Status Section */
+.cl-status-box {
+  margin-top: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cl-status-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #374151;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cl-status-divider {
+  width: 1px;
+  height: 18px;
+  background: #e5e7eb;
+}
+
+/* Radio Dots (Soft like Figma) */
+.cl-radio {
+  width: 14px;
+  height: 14px;
+  background: #d1d5db;
+  border-radius: 50%;
+  transition: 0.3s ease;
+}
+
+.cl-radio.active.pending {
+  background: #fca5a5;
+}
+
+.cl-radio.active.rejected {
+  background: #d1d5db;
+}
+
+.cl-radio.active.approved {
+  background: #d1d5db;
+}
+
+/* Update Button */
+.cl-update-btn {
+  margin-top: 20px;
+  width: 100%;
+  background: #03962b;
+  color: white;
+  border: none;
+  padding: 14px 0;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cl-update-btn:hover {
+  background: #047a25;
+}
